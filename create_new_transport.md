@@ -23,8 +23,15 @@ A typical implementation of `fire()` can go as follows.
         self.__send_to_address(address, content)
 ```
 
-* `fire_group(self, group: str, peers: Set[herald.bean.Peer], message: heard.bean.Message) -> Set[herald.bean.Peer]`  
-A method to address a message to a given group.
+Method `fire_group()`
+This method broadcasts a message to a given group. It has the following signature:  
+* `fire_group(self, group: str, peers: Set[herald.bean.Peer], message: heard.bean.Message) -> Set[herald.bean.Peer]`.
+
+The method takes into parameter the group's name, it takes as well as set of peers belonging to that group. Depending on the implemented protocol, the method can either use broadcast, multicast, or publish utilities to deliver the message to the whole group at once, or iterate along the group's member, delivering the message to one at a time. The method returns the set of peers to whom the message was sent.
+
+Like `fire()`, `fire_group()` must serialise `message` in a way that suits the underling transport.
+
+
 
 ## Service `herald.transport.directory`
 Such a service provides the following methods:
