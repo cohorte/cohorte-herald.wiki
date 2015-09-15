@@ -1,5 +1,3 @@
-# Create new transport for Herald
-
 Creating a new transport for Herald boils down to providing two services: `herald.transport` and `herald.transport.directory`. These services are usually implemented by two separate components.
 
 ## Service `herald.transport`
