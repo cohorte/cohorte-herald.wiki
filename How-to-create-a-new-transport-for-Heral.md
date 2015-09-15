@@ -70,8 +70,11 @@ Herald uses JSON format to serialise messages (message meta-data, headers and co
 ### Service properties
 #### Access ID
 A unique ID identifying the underling protocol.
-##### Property key: `herald.access.id`.
-##### Property type: String.
+* Property key: `herald.access.id`.
+* Property type: String.
+
+#### Protocol specific properties
+The service may define more protocol specific properties, such as port, host name, or quality of services provided.
 
 ## Service `herald.transport.directory`
 Such a service provides the following methods:
