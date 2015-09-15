@@ -1,6 +1,6 @@
 Creating a new transport for Herald boils down to providing two services: `herald.transport` and `herald.transport.directory`. These services are usually implemented by two separate components.
 
-## Service `herald.transport`
+## Implementing `herald.transport` service
 A component providing such a service must provide the following methods:
 ### Method `fire()`
 This method addresses a message to a given peer. It has the following signature:  
