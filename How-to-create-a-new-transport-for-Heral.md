@@ -6,7 +6,7 @@ A component providing such a service must provide the following methods:
 This method addresses a message to a given peer. It has the following signature:  
 `fire(self, peer: herald.bean.Peer, message: heard.bean.Message, extra: object = None)`.
 
-The method takes the peer object as a parameter, this object can be `None` in case of a replay to a newly discover peer. It also takes the message to be send, this message must be serialised in a way to be sent by the underling protocol, see [Serialisation](#serialisation) below. An `extra` parameter is provided which holds, whenever relevant, information about the original message in case of a reply.
+The method takes the peer object as a parameter, this object can be `None` in case of a replay to a newly discover peer. It also takes the message to be send, this message must be serialised in a way to be sent by the underling protocol, see [Serialisation](#Serialisation) below. An `extra` parameter is provided which holds, whenever relevant, information about the original message in case of a reply.
 
 This method needs resolve the address to whom the message is to be sent. This is done based on information encoded in `extra`, or extracted based on the `peer` object. For instance, in HTTP a peer's address is the set of its host address, port number, and resource path. 
 
@@ -43,7 +43,7 @@ The transport layer should also handle incoming messages to allow Herald communi
 To this end the transport client should either listen to a given port, pull messages regularly from a server, or subscribe to certain events in order to receive messages address to it or to one of its groups.
 
 When a message is received, it is first unserialised to create a `herald.beans.ReceivedMessage object`.
-Once a message object is created, extra protocol-dependent properties can be loaded into the message, typically the `extra` property, which should contain information about the senders *address*. This is important during the discovery handshake where peers still don't know each others and have no means of guessing the reply address. The message is typically *tagged* by its transport method at this stage as well. This is done by means of an [access ID](Access-ID).
+Once a message object is created, extra protocol-dependent properties can be loaded into the message, typically the `extra` property, which should contain information about the senders *address*. This is important during the discovery handshake where peers still don't know each others and have no means of guessing the reply address. The message is typically *tagged* by its transport method at this stage as well. This is done by means of an [access ID](#Access-ID).
 
 Finally, and depending on the message subject, this method routes the message either to a `PeerContact` object, responsible of a 3-phase handshake protocol, or to the Herald core service.
 
