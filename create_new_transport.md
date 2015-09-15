@@ -1,0 +1,37 @@
+# Create new transport for Herald
+
+Creating a new transport for Herald boils down to providing two services: `herald.transport` and `herald.transport.directory`. These services are usually implemented by two separate components.
+
+## Service `herald.transport`
+A component providing such a service must provide the following methods:
+### Method `fire()`
+This method addresses a message to a given peer. It has the following signature:  
+`fire(self, peer: herald.bean.Peer, message: heard.bean.Message, extra: object = None)`.
+
+The method takes the peer object as a parameter, this object can be `None` in case of a replay to a newly discover peer. It also takes the message to be send, this message must be serialised in a way to be sent by the underling protocol, see [Serialisation](#serialisation) below. An `extra` parameter is provided which holds, whenever relevant, information about the original message in case of a reply.
+
+This method needs resolve the address to whom the message is to be sent. This is done based on information encoded in `extra`, or extracted based on the `peer` object. For instance, in HTTP a peer's address is the set of its host address, port number, and resource path. 
+
+In order for the destination address to be solvable, both `peer` and `extra` cannot be `None`.
+
+A typical implementation of `fire()` can go as follows.
+
+```
+    def fire(self, peer, message, extra=None):
+        address = extra['address'] if extra else self.__addresses[peer.uid]
+        content = serialise(message, address)
+        self.__send_to_address(address, content)
+```
+
+* `fire_group(self, group: str, peers: Set[herald.bean.Peer], message: heard.bean.Message) -> Set[herald.bean.Peer]`  
+A method to address a message to a given group.
+
+## Service `herald.transport.directory`
+Such a service provides the following methods:
+* `load_access(self, data: object) -> object`  
+This method unserialize an object taht contains enough information to locate a peer using the underling protocol.
+For instance, for HTTP such information is the host address, port number, and path.
+* `peer_access_set(self, peer: herald.bean.Peer, data: object)`
+This is a callback, envoked by Herald whenever a peer's access is set. `data` is the new access object.
+* `peer_access_unset(self, peer: herald.bean.Peer, data: object)`
+This is a callback, envoked by Herald whenever a peer's access is unset.
