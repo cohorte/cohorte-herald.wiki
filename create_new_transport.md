@@ -52,7 +52,7 @@ Finally, and depending on the message subject, this method routes the message ei
 Typically, a transport component should have a message-received call back that looks like follows.
 
 ```
-    def on_message(self, content):
+    def on_message_received(self, content):
         message = unserialise(content)
         sender = message.get_header(herald.MESSAGE_HEADER_SENDER_UID)
         subject = message.subject
