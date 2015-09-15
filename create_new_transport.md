@@ -19,11 +19,11 @@ A typical implementation of `fire()` can go as follows.
 ```
     def fire(self, peer, message, extra=None):
         address = extra['address'] if extra else self.__addresses[peer.uid]
-        content = serialise(message, address)
+        content = serialise(message, address=address)
         self.__send_to_address(address, content)
 ```
 
-Method `fire_group()`
+### Method `fire_group()`
 This method broadcasts a message to a given group. It has the following signature:  
 * `fire_group(self, group: str, peers: Set[herald.bean.Peer], message: heard.bean.Message) -> Set[herald.bean.Peer]`.
 
@@ -31,8 +31,14 @@ The method takes into parameter the group's name, it takes as well as set of pee
 
 Like `fire()`, `fire_group()` must serialise `message` in a way that suits the underling transport.
 
+A typical implementation of `fire_group()` can look like this.
 
-
+```
+    def fire_group(self, group, peers, message):
+        content = serialise(message, group=group)
+        peers = self.__sent_to_group(group, content)
+        return peers
+```
 ## Service `herald.transport.directory`
 Such a service provides the following methods:
 * `load_access(self, data: object) -> object`  
