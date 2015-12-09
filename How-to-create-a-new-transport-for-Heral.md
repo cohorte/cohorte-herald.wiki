@@ -42,7 +42,7 @@ A typical implementation of `fire_group()` may look like this.
 The transport layer should also handle incoming messages to allow Herald communications.
 To this end the transport client should either listen to a given port, pull messages regularly from a server, or subscribe to certain events in order to receive messages address to it or to one of its groups.
 
-When a message is received, it is first unserialised to create a `herald.beans.ReceivedMessage object`.
+When a message is received, it is first unserialised to create a `herald.beans.ReceivedMessage` object.
 Once a message object is created, extra protocol-dependent properties can be loaded into the message, typically the `extra` property, which should contain information about the senders *address*. This is important during the discovery handshake where peers still don't know each others and have no means of guessing the reply address. The message is typically *tagged* by its transport method at this stage as well. This is done by means of an [access ID](#access-id).
 
 Finally, and depending on the message subject, this method routes the message either to a `PeerContact` object, responsible of a 3-phase handshake protocol, or to the Herald core service.
