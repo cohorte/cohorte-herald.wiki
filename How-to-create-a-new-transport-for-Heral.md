@@ -10,7 +10,7 @@ The method takes the peer object as a parameter, this object can be `None` in ca
 
 This method must resolve the address to whom the message is to be sent. This is done based on information encoded in `extra`, or extracted based on the `peer` object. For instance, in HTTP a peer's address is the set of its hostname, port number, and resource path. 
 
-In order for the destination address to be solvable, both `peer` and `extra` cannot be `None`.
+In order for the destination address to be solvable, `peer` and `extra` cannot be both `None`.
 
 A typical implementation of `fire()` can go as follows.
 
