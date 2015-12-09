@@ -29,7 +29,7 @@ The method takes into parameter the group's name, it takes as well as set of pee
 
 Like `fire()`, `fire_group()` must serialise `message` in a way that suits the underling transport protocol.
 
-A typical implementation of `fire_group()` can look like this.
+A typical implementation of `fire_group()` may look like this.
 
 ```
     def fire_group(self, group, peers, message):
