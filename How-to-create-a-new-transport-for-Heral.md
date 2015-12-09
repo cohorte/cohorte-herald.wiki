@@ -65,7 +65,7 @@ Typically, a transport component should have a message-received call back that l
 ```
 
 ### Serialisation
-Herald uses JSON format to serialise messages (message meta-data, headers and content). Serialisation is typically done by calling method `herald.utils.to_json()` on a `herald.beans.Message` object, after certain headers are set (such as sender UID). Deserialising a JSON-encoded message is done by calling `herald.utils.from_json()` on the string object.
+Herald uses JSON to serialise messages (message meta-data, headers and content). Serialisation is typically done by calling method `herald.utils.to_json()` on a `herald.beans.Message` object, after certain headers are set (such as sender UID). Deserialising a JSON-encoded message is done by calling `herald.utils.from_json()` on the string object.
 
 ### Service properties
 #### Access ID
