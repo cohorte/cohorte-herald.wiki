@@ -78,10 +78,16 @@ The service may define more protocol specific properties, such as port, host nam
 
 ## Service `herald.transport.directory`
 Such a service must implement the following methods:
-### Method `load_access(self, data: object) -> object`  
-This method unserializes an object that contains enough information to locate a peer using the underling protocol.
+### Method `load_access()`  
+Method has the following signature:  
+`load_access(self, data: object) -> object`  
+It unserializes an object that contains enough information to locate a peer using the underling protocol.
 For instance, for HTTP such information is the host address, port number, and path.
-### Method `peer_access_set(self, peer: herald.bean.Peer, data: object)`
+### Method `peer_access_set()`
+Method has the following signature:  
+`peer_access_set(self, peer: herald.bean.Peer, data: object)`
 This is a callback, invoked by Herald whenever a peer's access is set. `data` is the new access object.
-### Method `peer_access_unset(self, peer: herald.bean.Peer, data: object)`
+### Method `peer_access_unset()`
+Method has the following signature:  
+`peer_access_unset(self, peer: herald.bean.Peer, data: object)`
 This is a callback, invoked by Herald whenever a peer's access is unset.
