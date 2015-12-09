@@ -6,7 +6,7 @@ A component providing such a service must implement the following methods:
 This method addresses a message to a given peer. It has the following signature:  
 `fire(self, peer: herald.bean.Peer, message: heard.bean.Message, extra: object = None)`.
 
-The method takes the peer object as a parameter, this object can be `None` in case of a replay to a newly discover peer. It also takes the message to be send, this message must be serialised in a way to be sent by the underling protocol, see [Serialisation](#serialisation) below. An `extra` parameter is provided which holds, whenever relevant, information about the original message in case of a reply.
+The method takes the peer object as a parameter, this object can be `None` in case of a replay to a newly discovered peer. It also takes the message to be send, this message must be serialised in a way to be sent by the underling protocol, see [Serialisation](#serialisation) below. An `extra` parameter is provided which holds, whenever relevant, information about the original message in case of a reply.
 
 This method needs resolve the address to whom the message is to be sent. This is done based on information encoded in `extra`, or extracted based on the `peer` object. For instance, in HTTP a peer's address is the set of its host address, port number, and resource path. 
 
